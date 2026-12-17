@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1416">
+  <meta name="description" content="Moonbound, an illustrated tale of a quiet knight and the lake beyond his keep.">
+  <title>Moonbound — Tales of the Silver Vale</title>
+  <link rel="icon" href="./sigil.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./story.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="crest" viewBox="0 0 40 40"><path d="M20 3 34 9v12c0 7-6 12-14 16C12 33 6 28 6 21V9Z M20 7v25 M15 14l5-5 5 5 M13 24h14 M16.5 27.5h7 M10 11l2 2m18-2-2 2"/><path d="M20 15c0 3 2 5 5 5-3 0-5 2-5 5 0-3-2-5-5-5 3 0 5-2 5-5Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M12 2c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10C16 12 12 8 12 2Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20 15.3A8.8 8.8 0 0 1 8.7 4 8.8 8.8 0 1 0 20 15.3Z M16 3v6m-3-3h6m2 2v4m-2-2h4"/></symbol>
+    <symbol id="flourish" viewBox="0 0 112 24"><path d="M0 12h38m36 0h38M35 12c8 0 9-6 15-6m-15 6c8 0 9 6 15 6m27-6c-8 0-9-6-15-6m15 6c-8 0-9 6-15 6m6-6-7 7-7-7 7-7Z"/><circle cx="26" cy="12" r="1.4" fill="currentColor"/><circle cx="86" cy="12" r="1.4" fill="currentColor"/></symbol>
+  </svg>
+  <div class="world" id="world">
+    <div class="art art--keep">
+      <img src="./assets/moonbound-keep.webp" alt="" fetchpriority="high">
+    </div>
+    <div class="art art--lake">
+      <img src="./assets/moonbound-lake.webp" alt="">
+    </div>
+    <div class="shade"></div>
+    <div class="halo"></div>
+    <div class="motes" aria-hidden="true"></div>
+    <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+    <header class="masthead">
+      <a class="brand" href="#" aria-label="Moonbound, return to the keep">
+        <svg class="crest icon" aria-hidden="true"><use href="#crest"/></svg>
+        <span><strong>Moonbound</strong><small>Tales of the Silver Vale</small></span>
+      </a>
+      <p class="volume"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg> The silver vale <svg class="icon" aria-hidden="true"><use href="#spark"/></svg></p>
+      <nav aria-label="Chapter navigation">
+        <a class="glass" href="#lake" data-keep><span>Next chapter</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="glass" href="#" data-lake hidden><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg><span>Back to the keep</span></a>
+      </nav>
+    </header>
+
+    <main class="stage">
+      <section class="chapter keep" aria-labelledby="keep-title" data-keep>
+        <p class="eyebrow"><span></span> Chapter I <b>◆</b> The quiet knight</p>
+        <h1 id="keep-title" tabindex="-1">The Knight’s<br><em>Vigil</em></h1>
+        <svg class="flourish icon" aria-hidden="true"><use href="#flourish"/></svg>
+        <p class="story">Beyond the old stone keep, the moon keeps watch over silver waters. Here, for a moment, even the knight may rest.</p>
+        <a class="glass portal" href="#lake"><svg class="icon" aria-hidden="true"><use href="#moon"/></svg><span>Follow the moonlight</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </section>
+      <section class="chapter lake" aria-labelledby="lake-title" data-lake hidden>
+        <p class="eyebrow"><span></span> Chapter II <b>◆</b> The silver lake <span></span></p>
+        <h1 id="lake-title" tabindex="-1">Hello <em>World.</em></h1>
+        <svg class="flourish icon" aria-hidden="true"><use href="#flourish"/></svg>
+      </section>
+    </main>
+
+    <footer class="colophon">
+      <p class="location"><svg class="icon" aria-hidden="true"><use href="#moon"/></svg><span data-keep>The moonlit keep</span><span data-lake hidden>The silver lake</span></p>
+      <div class="chapters" aria-label="Chapters">
+        <a href="#" aria-label="Chapter one: The moonlit keep" aria-current="page"><span>I</span></a>
+        <i aria-hidden="true"></i>
+        <a href="#lake" aria-label="Chapter two: The silver lake"><span>II</span></a>
+      </div>
+      <p class="hint"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg> Guide the fairy to light the dark</p>
+    </footer>
+  </div>
+  <div class="intro" aria-hidden="true" hidden>
+    <div class="intro-book">
+      <div class="book">
+        <div class="book-page"></div>
+        <div class="book-cover"><svg class="icon" aria-hidden="true"><use href="#crest"/></svg></div>
+      </div>
+      <p>Moonbound</p>
+      <span>Opening the tale</span>
+    </div>
+  </div>
+  <svg class="fairy" viewBox="0 0 44 44" aria-hidden="true">
+    <g fill="#eaf9db" stroke="#f7ffea" stroke-width=".8">
+      <path class="wing wing--left" d="M22 21C7 20 4 8 8 8c6 0 10 6 14 13ZM21 23c-8-2-13 4-9 6 4 2 7-3 9-6Z"/>
+      <path class="wing wing--right" d="M22 21C37 20 40 8 36 8c-6 0-10 6-14 13ZM23 23c8-2 13 4 9 6-4 2-7-3-9-6Z"/>
+    </g>
+    <path fill="#ffffe7" d="M22 11c0 6 3 10 9 11-6 1-9 5-9 11 0-6-3-10-9-11 6-1 9-5 9-11Z"/>
+  </svg>
+</body>
+</html>
