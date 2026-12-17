@@ -1,0 +1,19 @@
+/* soft drifting clouds */
+.clouds{position:absolute;inset:0;z-index:-3;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(#000 0,#000 36%,transparent 64%);mask-image:linear-gradient(#000 0,#000 36%,transparent 64%)}
+.cloud{position:absolute;left:0;top:var(--top);width:var(--w);height:var(--h);opacity:var(--o);filter:blur(16px);mix-blend-mode:screen;will-change:transform;
+  background:radial-gradient(ellipse 36% 55% at 26% 56%,rgb(196 220 224 / .34),transparent 72%),radial-gradient(ellipse 32% 62% at 52% 40%,rgb(206 226 228 / .3),transparent 72%),radial-gradient(ellipse 36% 50% at 76% 60%,rgb(178 204 214 / .28),transparent 72%);
+  transform:translate3d(var(--rest,10vw),0,0);animation:cloud-drift var(--t) linear var(--d) infinite}
+@keyframes cloud-drift{from{transform:translate3d(-80vw,0,0)}to{transform:translate3d(105vw,0,0)}}
+/* glints on the water */
+.glints{position:absolute;left:0;right:0;bottom:0;height:42%;width:100%;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 45%);mask-image:linear-gradient(transparent,#000 45%)}
+/* flickering castle lights */
+.castle-light{position:absolute;border-radius:50%;pointer-events:none;mix-blend-mode:screen;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgb(255 226 160 / .95) 0,rgb(255 178 88 / .55) 24%,rgb(255 140 60 / .18) 54%,transparent 70%);
+  animation:flicker var(--t,4.3s) ease-in-out var(--d,0s) infinite}
+@keyframes flicker{0%{opacity:.72}7%{opacity:.95}13%{opacity:.58}22%{opacity:.9}30%{opacity:.68}43%{opacity:1}51%{opacity:.62}66%{opacity:.88}77%{opacity:.7}90%{opacity:.96}100%{opacity:.72}}
+/* ?lights calibration helper */
+.lights-tool{position:fixed;left:16px;bottom:16px;z-index:20;width:min(360px,calc(100vw - 32px));padding:12px;border:1px solid var(--fine,#dcc59660);border-radius:4px;background:rgb(8 14 14 / .9);font:13px/1.4 var(--ui,sans-serif);color:var(--ink,#faf1de)}
+.lights-tool textarea{width:100%;height:110px;margin-top:8px;background:#0b1416;color:#f4ead6;border:1px solid var(--fine,#dcc59660);font:12px monospace}
+.lights-tool button{margin-top:6px;margin-right:6px;padding:6px 10px;background:#33352b;color:var(--ink,#faf1de);border:1px solid var(--fine,#dcc59660);border-radius:3px;cursor:pointer}
+.lights-dot{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border:1px solid #fff;border-radius:50%;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.cloud{transform:translate3d(var(--rest,10vw),0,0)!important}}
